@@ -38,4 +38,26 @@ export const CONFIG = {
     RHUMB_DIRECTIONS: 16,
     WAVE_COUNT: 7,
   },
+
+  // Selectable sea-chart levels
+  LEVELS: [
+    {
+      id: 'shoals',
+      name: 'I. Shallow Shoals',
+      subtitle: 'Calm Tides',
+      difficulty: 'Easy',
+    },
+    {
+      id: 'straits',
+      name: 'II. Tradewind Straits',
+      subtitle: 'Cross Currents',
+      difficulty: 'Normal',
+    },
+    {
+      id: 'abyss',
+      name: 'III. Tempest Abyss',
+      subtitle: 'Fierce Squalls',
+      difficulty: 'Hard',
+    },
+  ],
 };

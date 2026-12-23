@@ -15,6 +15,8 @@ export class GameStateManager {
     this.previous = null;
     this.elapsedTime = 0;
     this.stateTime = 0;
+    this.selectedLevel = 'shoals';
+    this.soundEnabled = true;
     this.viewport = {
       width: 0,
       height: 0,

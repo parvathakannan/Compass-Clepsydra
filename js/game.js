@@ -1,6 +1,8 @@
 import { CONFIG } from './config.js';
 import { GAME_STATES, GameStateManager } from './state.js';
 import { SeaChartRenderer } from './renderer/seaChart.js';
+import { AudioController } from './audio.js';
+import { MenuController } from './ui/menu.js';
 
 /**
  * Core Game controller for Compass Clepsydra.
@@ -23,6 +25,8 @@ export class Game {
 
     this.state = new GameStateManager(GAME_STATES.TITLE);
     this.seaChart = new SeaChartRenderer();
+    this.audio = new AudioController(this.state);
+    this.menu = new MenuController(this.state, this.audio);
 
     this._rafId = null;
     this._lastTimestamp = 0;
@@ -99,27 +103,5 @@ export class Game {
     if (width === 0 || height === 0) return;
 
     this.seaChart.render(this.ctx, width, height);
-
-    if (this.state.current === GAME_STATES.TITLE) {
-      this._renderTitleOverlay(this.ctx, width, height);
-    }
-  }
-
-  _renderTitleOverlay(ctx, width, height) {
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    const titleSize = Math.max(24, Math.min(52, width * 0.045));
-    ctx.font = `600 ${titleSize}px Georgia, "Times New Roman", serif`;
-    ctx.fillStyle = CONFIG.COLORS.textPrimary;
-    ctx.fillText(CONFIG.TITLE, width * 0.5, height * 0.44);
-
-    const subSize = Math.max(13, Math.min(18, width * 0.018));
-    ctx.font = `italic ${subSize}px Georgia, "Times New Roman", serif`;
-    ctx.fillStyle = CONFIG.COLORS.accentGold;
-    ctx.fillText(CONFIG.SUBTITLE, width * 0.5, height * 0.44 + titleSize * 0.9);
-
-    ctx.restore();
   }
 }
