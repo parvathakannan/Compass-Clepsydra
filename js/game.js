@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 import { GAME_STATES, GameStateManager } from './state.js';
 import { SeaChartRenderer } from './renderer/seaChart.js';
+import { ClepsydraMachine } from './entities/clepsydra.js';
 import { AudioController } from './audio.js';
 import { MenuController } from './ui/menu.js';
 
@@ -25,6 +26,7 @@ export class Game {
 
     this.state = new GameStateManager(GAME_STATES.TITLE);
     this.seaChart = new SeaChartRenderer();
+    this.clepsydra = new ClepsydraMachine();
     this.audio = new AudioController(this.state);
     this.menu = new MenuController(this.state, this.audio);
 
@@ -96,6 +98,7 @@ export class Game {
   _update(dt) {
     this.state.tick(dt);
     this.seaChart.update(dt);
+    this.clepsydra.update(dt);
   }
 
   _render() {
@@ -103,5 +106,8 @@ export class Game {
     if (width === 0 || height === 0) return;
 
     this.seaChart.render(this.ctx, width, height);
+
+    const machineRadius = Math.min(width, height) * 0.21;
+    this.clepsydra.render(this.ctx, width * 0.5, height * 0.5, machineRadius);
   }
 }
